@@ -1,9 +1,14 @@
 import './App.css'
+import Header from './Components/Root/Header/Header'
+import Navbar from './Components/Root/Navbar/Navbar'
 function App() {
 
   return (
     <>
-   <h2>hello</h2>
+    <div className='font-mulish'>
+    <Header ></Header>
+
+    </div>
     </>
   )
 }
