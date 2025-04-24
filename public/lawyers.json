@@ -1,0 +1,165 @@
+{
+  "lawyers": [
+    
+    {
+      "image": "https://example.com/images/lawyer7.jpg",
+      "name": "Jennifer Johnson",
+      "experience": "6 years",
+      "speciality": "Labor Law",
+      "fee": "$170/hour",
+      "availability": [
+        "Monday",
+        "Wednesday",
+        "Friday"
+      ]
+    },
+    {
+      "image": "https://i.ibb.co.com/Xrk22XYk/olorunyomi-solomon-fkryc-VUdt-Nc-unsplash.jpg",
+      "name": "William Brown",
+      "experience": "5 years",
+      "speciality": "Real Estate",
+      "fee": "$315/hour",
+      "availability": [
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "image": "https://i.ibb.co.com/3m0Zj4Hh/chingung.jpg",
+      "name": "Jennifer Smith",
+      "experience": "7 years",
+      "speciality": "Labor Law",
+      "fee": "$321/hour",
+      "availability": [
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "image": "https://i.ibb.co.com/MytCsSJT/moughit-fawzi-XJz-Wcd1-NVw-unsplash.jpg",
+      "name": "John Williams",
+      "experience": "6 years",
+      "speciality": "Corporate Law",
+      "fee": "$151/hour",
+      "availability": [
+        "Monday",
+        "Thursday",
+        "Saturday"
+      ]
+    },
+    {
+      "image": "https://i.ibb.co.com/JFb5jVPM/fotos-vvl770-FKN38-unsplash.jpg",
+      "name": "Linda Smith",
+      "experience": "21 years",
+      "speciality": "Labor Law",
+      "fee": "$338/hour",
+      "availability": [
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "image": "https://i.ibb.co.com/SwgbZp51/tran-nhu-tuan-tobk-Gl9-UYME-unsplash.jpg",
+      "name": "Robert Williams",
+      "experience": "4 years",
+      "speciality": "Tax Law",
+      "fee": "$396/hour",
+      "availability": [
+        "Monday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "image": "https://example.com/images/lawyer13.jpg",
+      "name": "Patricia Jones",
+      "experience": "3 years",
+      "speciality": "Corporate Law",
+      "fee": "$183/hour",
+      "availability": [
+        "Wednesday",
+        "Friday"
+      ]
+    },
+    {
+      "image": "https://i.ibb.co.com/5gjL4g70/itay-verchik-go-J5-UG9-PO20-unsplash.jpg",
+      "name": "John Johnson",
+      "experience": "22 years",
+      "speciality": "Criminal Defense",
+      "fee": "$293/hour",
+      "availability": [
+        "Wednesday",
+        "Friday"
+      ]
+    },
+    {
+      "image": "https://i.ibb.co.com/TMGmMxZX/nussbaum-law-ea3-STz-N7-Lw8-unsplash.jpg",
+      "name": "Patricia Smith",
+      "experience": "19 years",
+      "speciality": "Intellectual Property",
+      "fee": "$370/hour",
+      "availability": [
+        "Monday",
+        "Thursday",
+        "Saturday"
+      ]
+    },
+    {
+      "image": "https://i.ibb.co.com/Gfx05kHF/vimal-saxena-9a-u-OOkh6-Rw-unsplash.jpg",
+      "name": "vimal-saxena",
+      "experience": "10 years",
+      "speciality": "Environmental Law",
+      "fee": "$280/hour",
+      "availability": [
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "image": "https://i.ibb.co.com/hqvCBTZ/nussbaum-law-x-JNnd1-Cj-Qo-M-unsplash.jpg",
+      "name": "Linda Jones",
+      "experience": "24 years",
+      "speciality": "Personal Injury",
+      "fee": "$281/hour",
+      "availability": [
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "image":"https://i.ibb.co.com/40xq0pv/iqrar-ijaz-un-BFfp-Xufg-Q-unsplash.jpg",
+      "name": "Robert Smith",
+      "experience": "15 years",
+      "speciality": "Personal Injury",
+      "fee": "$164/hour",
+      "availability": [
+        "Monday",
+        "Tuesday",
+        "Thursday"
+      ]
+    },
+    {
+      "image":"https://i.ibb.co.com/bRWKxX8G/mohamad-taheri-n-hot-6qk-ZQ-unsplash.jpg",
+      "name": "Elizabeth Williams",
+      "experience": "19 years",
+      "speciality": "Immigration",
+      "fee": "$223/hour",
+      "availability": [
+        "Wednesday",
+        "Friday"
+      ]
+    },
+    {
+      "image":"https://i.ibb.co.com/5x60gGrQ/james-kenny-o-Ln-Bs-RGXv1-E-unsplash.jpg",
+      "name": "John Brown",
+      "experience": "4 years",
+      "speciality": "Real Estate",
+      "fee": "$251/hour",
+      "availability": [
+        "Monday",
+        "Wednesday",
+        "Friday"
+      ]
+    }
+  ]
+}
