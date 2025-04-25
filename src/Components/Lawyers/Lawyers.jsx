@@ -16,7 +16,7 @@ const Lawyers = ({Lawyers}) => {
                 <h1 className='text-3xl font-bold'>Our Best Lawyers</h1>
                 <p>Our platform connects you with verified, experienced Lawyers across various specialties — all at your convenience. Whether it's a routine checkup or urgent consultation, book appointments in minutes and receive quality care you can trust.</p>
             </div>
-            <div className='max-w-7xl mx-auto px-20  grid grid-cols-2 gap-4'>
+            <div className='max-w-7xl mx-auto px-20  grid grid-cols-2 gap-6'>
             {
                 clicked?(Lawyers.map((lawyer,index)=><Lawyer lawyer={lawyer} key={index}></Lawyer>)):
             (topSixLawyers.map((lawyer,index)=><Lawyer lawyer={lawyer} key={index}></Lawyer>))

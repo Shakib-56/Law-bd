@@ -1,6 +1,6 @@
 import React from 'react';
 import Menu from '../../Menu/Menu';
-import { NavLink } from 'react-router';
+import { Link, NavLink } from 'react-router';
 import footerLogo from "../../../assets/logo-footer.png"
 import { FaFacebook } from "react-icons/fa";
 import { FaInstagram } from "react-icons/fa";
@@ -25,30 +25,27 @@ const Footer = () => {
            
   <nav className="max-w-screen grid grid-flow-col gap-4 border-b-1 border-dashed  ">
   <ul className="menu menu-horizontal text-white px-1">
-      <li><NavLink>Home</NavLink></li>
-      <li>
-        
-      </li>
-      <li><NavLink to={'/my-bookings'}>My-Bookings</NavLink></li>
-      <li><NavLink to={"/blogs"}>Blogs</NavLink></li>
-      <li><NavLink to={"/contact-us"}>Contact Us</NavLink></li>
+      <li><NavLink to={"/"} className={({isActive})=>isActive ? " text-white underline decoration-2 ":" text-white"}>Home</NavLink></li>
+      <li><NavLink to={'/my-bookings'} className={({isActive})=>isActive ? "text-white underline decoration-2":" text-white"}>My-Bookings</NavLink></li>
+      <li><NavLink to={"/blogs"} className={({isActive})=>isActive ? "text-white underline decoration-2 ":" text-white"}>Blogs</NavLink></li>
+      <li><NavLink to={"/contact-us"} className={({isActive})=>isActive ? "text-white underline decoration-2 ":" text-white"}>Contact Us</NavLink></li>
     </ul>
   </nav>
   <nav >
     <div className="grid grid-flow-col gap-4">
-      <a>
+      <Link to={"https://www.facebook.com/sakib.hossen.9081323/"}>
       <FaFacebook size={25} className='text-blue-600'/>
-      </a>
-      <a>
+      </Link>
+      <Link to={"https://www.instagram.com/sakibhossen5/"}>
       <FaInstagram  size={25} className='text-amber-800'/>
-      </a>
-      <a>
+      </Link>
+      <Link to={"https://x.com/ShakibHoss83030"}>
       <TiSocialTwitter size={25} className='text-blue-600' />
 
-      </a>
-      <a>
+      </Link>
+      <Link to={"https://www.linkedin.com/in/shakib-hossen-59773a339/"}>
       <SlSocialLinkedin  size={25} className='text-blue-400'/>
-      </a>
+      </Link>
     </div>
   </nav>
   

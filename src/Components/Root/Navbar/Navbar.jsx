@@ -14,14 +14,13 @@ const Navbar = () => {
     
   </div>
   <div className="navbar-center hidden lg:flex">
-    <ul className="menu menu-horizontal px-1">
-      <li><NavLink>Home</NavLink></li>
+    <ul className="menu menu-horizontal space-x-1 px-2">
+      <li><NavLink to={"/"} className={({isActive})=>isActive?"text-white bg-green-500 px-4 py-2 rounded underline decoration-3 underline-offset-4 ":"text-blue-500 px-4 py-2 hover:bg-blue-100 rounded"}>Home</NavLink></li>
       <li>
-        
       </li>
-      <li><NavLink>My-Bookings</NavLink></li>
-      <li><NavLink>Blogs</NavLink></li>
-      <li><NavLink>Contact Us</NavLink></li>
+      <li><NavLink to={"/my-bookings"} className={({isActive})=>isActive?"text-white bg-green-500 px-4 py-2 rounded  underline decoration-3 underline-offset-4":"text-blue-500 px-4 py-2 hover:bg-blue-100 rounded"}>My-Bookings</NavLink></li>
+      <li><NavLink to={"/blogs"} className={({isActive})=>isActive?"text-white bg-green-500 px-4 py-2 rounded underline decoration-3 underline-offset-4":"text-blue-500 px-4 py-2 hover:bg-blue-100 rounded"}>Blogs</NavLink></li>
+      <li><NavLink to={"/contact-us"} className={({isActive})=>isActive?"text-white bg-green-500 px-4 py-2 rounded underline decoration-3 underline-offset-4":"text-blue-500 px-4 py-2 hover:bg-blue-100 rounded"}>Contact Us</NavLink></li>
     </ul>
   </div>
   <div className="navbar-end">
