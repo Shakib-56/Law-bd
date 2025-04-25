@@ -10,7 +10,8 @@ export const router = createBrowserRouter([
         {
           index:true,
           path:"/",
-          Component:Home,
+          loader:()=>fetch('/lawyers.json'),
+          Component:Home
         }
         
       ]
