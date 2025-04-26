@@ -1,0 +1,72 @@
+[
+  {
+    "question": "What is useState and how does it work in React?",
+    "image":"https://i.ibb.co.com/Q7BYVGx8/use-State.png",
+    "answer": [
+      "useState is a React Hook that lets you add state to functional components.",
+      "Syntax: const [state, setState] = useState(initialValue);",
+      "It returns an array with two elements:",
+      "  1. The current state value.",
+      "  2. A function to update that value.",
+      "When the setter function is called, React re-renders the component to reflect the new state.",
+      "useState is used for tracking data like inputs, counters, toggles, etc., inside a component."
+    ]
+  },
+  {
+    "question": "What is the purpose of useEffect in React?",
+    "image":"https://i.ibb.co.com/gMDdfFS8/use-Effect.png",
+    "answer": [
+      "useEffect is a React Hook used to perform side effects in functional components.",
+      "Side effects include things like: data fetching, subscriptions, manually changing the DOM, setting timers, etc.",
+      "It runs after the render, and you can control when it runs using a dependency array.",
+      "Three use cases:",
+      "  1. Run once on mount (pass an empty array).",
+      "  2. Run on specific state/prop change (pass dependencies).",
+      "  3. Run on every render (no dependency array).",
+      "You can also return a cleanup function for effects like subscriptions or timers."
+    ]
+  },
+  {
+    "question": "What is a custom hook in React and when should you use one?",
+    "image":"https://i.ibb.co.com/ym9bBh0m/Custom-hook.png",
+    "answer": [
+      "A custom hook is a function that uses one or more built-in React hooks to encapsulate reusable logic.",
+      "It must start with 'use' (e.g., useAuth, useForm, useLocalStorage).",
+      "Custom hooks are used to avoid repeating logic across multiple components.",
+      "They improve code readability, maintainability, and reusability.",
+      "Example use case: handling form input state in multiple components with useFormInput() hook."
+    ]
+  },
+  {
+    "question": "Difference between controlled and uncontrolled components. Which one is better?",
+    "image":"https://i.ibb.co.com/RG8K6G2P/Controlled-uncontrolled.png",
+    "answer": [
+      "Controlled Component:",
+      "  - The form data is managed by React state using useState.",
+      "  - Every change to the input updates state via onChange handler.",
+      "  - Easy to validate, debug, and integrate with UI feedback.",
+      "Uncontrolled Component:",
+      "  - The form data is handled by the DOM itself.",
+      "  - You access values using refs (e.g., useRef) instead of state.",
+      "  - Good for quick forms or when integrating with non-React code.",
+      "Controlled components are preferred in most cases because they offer better control and integration with app logic."
+    ]
+  },
+  {
+    "question": "Tell us something about useFormStatus() in React. Explain.",
+    "image":"https://i.ibb.co.com/0pnqvy5L/use-Form-Status.png",
+    "answer": [
+      "useFormStatus() is a React Hook introduced for managing form state in React Server Components (React 18+).",
+      "It provides real-time feedback on the status of a form submission.",
+      "Returns an object containing properties like:",
+      "  - pending: true/false \u2014 whether the form is currently submitting.",
+      "  - action: the current form action.",
+      "  - data: the submitted form data.",
+      "Common use cases:",
+      "  - Disabling the submit button while the form is submitting.",
+      "  - Showing a loading spinner during form submission.",
+      "  - Providing error or success feedback after the request.",
+      "It is mainly used with the <form> tag and React Server Actions."
+    ]
+  }
+]

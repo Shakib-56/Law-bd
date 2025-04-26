@@ -4,6 +4,7 @@ import Home from "../Components/Root/Home/Home";
 import MyBooking from "../Components/Root/MyBookings/MyBooking";
 import Blogs from "../Components/Root/Blogs/Blogs";
 import Error from "../Components/Error/Error";
+import BlogDetails from "../Components/BlogDetails/BlogDetails";
 
 export const router = createBrowserRouter([
     {
@@ -24,12 +25,19 @@ export const router = createBrowserRouter([
         {
           index:true,
           path:"/blogs",
+          loader:()=>fetch('/blogs.json'),
           Component:Blogs
         },
   
         {
           path:"*",
           Component:Error,
+        },
+        {
+          index:true,
+          path:"/blog-details",
+          loader:()=>fetch('/blogs.json'),
+          Component:BlogDetails,
         }
 
         
