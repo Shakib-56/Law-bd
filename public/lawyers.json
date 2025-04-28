@@ -1,144 +1,142 @@
-{
-  "lawyers": [
+[
     {
       "id": 1,
-      "image":"https://i.ibb.co.com/Pv6s741B/kasongo-bulobo-kw-234-Tz-Nc-unsplash.jpg",
-      "name": "Jennifer Johnson",
+      "image": "https://i.ibb.co.com/Pv6s741B/kasongo-bulobo-kw-234-Tz-Nc-unsplash.jpg",
+      "name": "Jennifer Rahman",
       "experience": "6 years",
-      "speciality": "Labor Law",
-      "fee": "$170/hour",
+      "speciality": "RMG Sector Compliance",
+      "fee": "14,790",
       "availability": ["Monday", "Wednesday", "Friday"],
-      "license_number": "LIC-394812"
+      "license_number": 394812
     },
     {
       "id": 2,
       "image": "https://i.ibb.co.com/Xrk22XYk/olorunyomi-solomon-fkryc-VUdt-Nc-unsplash.jpg",
-      "name": "William Brown",
+      "name": "William Hossain",
       "experience": "5 years",
-      "speciality": "Real Estate",
-      "fee": "$315/hour",
+      "speciality": "Digital Security Act Cases",
+      "fee": "27,405",
       "availability": ["Tuesday", "Thursday"],
-      "license_number": "LIC-589120"
+      "license_number": 589120
     },
     {
       "id": 3,
       "image": "https://i.ibb.co.com/3m0Zj4Hh/chingung.jpg",
-      "name": "Jennifer Smith",
+      "name": "Jennifer Khan",
       "experience": "7 years",
-      "speciality": "Labor Law",
-      "fee": "$321/hour",
+      "speciality": "Smart City Land Disputes",
+      "fee": "27,927",
       "availability": ["Tuesday", "Thursday"],
-      "license_number": "LIC-234789"
+      "license_number": 234789
     },
     {
       "id": 4,
       "image": "https://i.ibb.co.com/MytCsSJT/moughit-fawzi-XJz-Wcd1-NVw-unsplash.jpg",
-      "name": "John Williams",
+      "name": "John Islam",
       "experience": "6 years",
-      "speciality": "Corporate Law",
-      "fee": "$151/hour",
+      "speciality": "Startup VC Agreements",
+      "fee": "13,137",
       "availability": ["Monday", "Thursday", "Saturday"],
-      "license_number": "LIC-890112"
+      "license_number": 890112
     },
     {
       "id": 5,
       "image": "https://i.ibb.co.com/JFb5jVPM/fotos-vvl770-FKN38-unsplash.jpg",
-      "name": "Linda Smith",
+      "name": "Linda Ahmed",
       "experience": "21 years",
-      "speciality": "Labor Law",
-      "fee": "$338/hour",
+      "speciality": "Bangladesh Bank Forex Regulations",
+      "fee": "29,406",
       "availability": ["Tuesday", "Thursday"],
-      "license_number": "LIC-712304"
+      "license_number": 712304
     },
     {
       "id": 6,
       "image": "https://i.ibb.co.com/SwgbZp51/tran-nhu-tuan-tobk-Gl9-UYME-unsplash.jpg",
-      "name": "Robert Williams",
+      "name": "Robert Sorkar",
       "experience": "4 years",
-      "speciality": "Tax Law",
-      "fee": "$396/hour",
+      "speciality": "Cryptocurrency Legality",
+      "fee": "34,452",
       "availability": ["Monday", "Tuesday", "Thursday"],
-      "license_number": "LIC-103945"
+      "license_number": 103945
     },
     {
       "id": 7,
       "image": "https://i.ibb.co.com/5gjL4g70/itay-verchik-go-J5-UG9-PO20-unsplash.jpg",
-      "name": "Patricia Jones",
+      "name": "Patricia Chowdhury",
       "experience": "3 years",
-      "speciality": "Corporate Law",
-      "fee": "$183/hour",
+      "speciality": "Plastic Waste Management Laws",
+      "fee": "15,921",
       "availability": ["Wednesday", "Friday"],
-      "license_number": "LIC-208471"
+      "license_number": 208471
     },
     {
       "id": 8,
       "image": "https://i.ibb.co.com/5gjL4g70/itay-verchik-go-J5-UG9-PO20-unsplash.jpg",
-      "name": "John Johnson",
+      "name": "John Karim",
       "experience": "22 years",
-      "speciality": "Criminal Defense",
-      "fee": "$293/hour",
+      "speciality": "Cyber Tribunal Cases",
+      "fee": "25,491",
       "availability": ["Wednesday", "Friday"],
-      "license_number": "LIC-650239"
+      "license_number": 650239
     },
     {
       "id": 9,
-      "image": "https://i.ibb.co.com/TMGmMxZX/nussbaum-law-ea3-STz-N7-Lw8-unsplash.jpg",
-      "name": "Patricia Smith",
+      "image": "https://i.ibb.co.com/TMGmMxZX/nussbaum-law-ea3STz-N7-Lw8-unsplash.jpg",
+      "name": "Patricia Malik",
       "experience": "19 years",
-      "speciality": "Intellectual Property",
-      "fee": "$370/hour",
+      "speciality": "Padma Bridge Contracts ",
+      "fee": "32,190",
       "availability": ["Monday", "Thursday", "Saturday"],
-      "license_number": "LIC-483210"
+      "license_number": 483210
     },
     {
       "id": 10,
       "image": "https://i.ibb.co.com/Gfx05kHF/vimal-saxena-9a-u-OOkh6-Rw-unsplash.jpg",
-      "name": "vimal-saxena",
+      "name": "Bimal Saha",
       "experience": "10 years",
-      "speciality": "Environmental Law",
-      "fee": "$280/hour",
+      "speciality": "Rohingya Refugee Legal Aid ",
+      "fee": "24,360",
       "availability": ["Tuesday", "Thursday"],
-      "license_number": "LIC-392871"
+      "license_number": 392871
     },
     {
       "id": 11,
       "image": "https://i.ibb.co.com/hqvCBTZ/nussbaum-law-x-JNnd1-Cj-Qo-M-unsplash.jpg",
-      "name": "Linda Jones",
+      "name": "Linda Dutta",
       "experience": "24 years",
-      "speciality": "Personal Injury",
-      "fee": "$281/hour",
+      "speciality": "Bangabandhu Satellite Agreements",
+      "fee": "24,447",
       "availability": ["Tuesday", "Thursday"],
-      "license_number": "LIC-278341"
+      "license_number": 278341
     },
     {
       "id": 12,
       "image": "https://i.ibb.co.com/40xq0pv/iqrar-ijaz-un-BFfp-Xufg-Q-unsplash.jpg",
-      "name": "Robert Smith",
+      "name": "Robert Majumdar",
       "experience": "15 years",
-      "speciality": "Personal Injury",
-      "fee": "$164/hour",
+      "speciality": "Pharma Patent Disputes",
+      "fee": "14,268",
       "availability": ["Monday", "Tuesday", "Thursday"],
-      "license_number": "LIC-112456"
+      "license_number": 112456
     },
     {
       "id": 13,
       "image": "https://i.ibb.co.com/bRWKxX8G/mohamad-taheri-n-hot-6qk-ZQ-unsplash.jpg",
-      "name": "Elizabeth Williams",
+      "name": "Elizabeth Khatun",
       "experience": "19 years",
-      "speciality": "Immigration",
-      "fee": "$223/hour",
+      "speciality": "Bangladesh-China FTA Issues",
+      "fee": "19,401",
       "availability": ["Wednesday", "Friday"],
-      "license_number": "LIC-595871"
+      "license_number": 595871
     },
     {
       "id": 14,
       "image": "https://i.ibb.co.com/5x60gGrQ/james-kenny-o-Ln-Bs-RGXv1-E-unsplash.jpg",
-      "name": "John Brown",
+      "name": "John Mondal",
       "experience": "4 years",
-      "speciality": "Real Estate",
-      "fee": "$251/hour",
+      "speciality": "Metro Rail Land Acquisition",
+      "fee": "21,837",
       "availability": ["Monday", "Wednesday", "Friday"],
-      "license_number": "LIC-749205"
+      "license_number": 749205
     }
-  ]
-}
+]
