@@ -7,13 +7,18 @@ const MyBookingContextProvider = ({children}) => {
 
     const addBooking = (lawyer) => {
         if(!selectedIds.includes(lawyer.id)){
-            setBookingLawyerData(prev => [...prev, lawyer]);}
-            setSelectedIds([...selectedIds,lawyer.id]);
+            setBookingLawyerData(prev => [...prev, lawyer]);
+            setSelectedIds([...selectedIds,lawyer.id]);}
+        else{
+            window.alert("This lawyer is already booked!");
+          }
         }
      
       const handleRemove=(id)=>{
         const updateLawyer=bookingLawyerData.filter((item=>item.id !==id));
         setBookingLawyerData(updateLawyer);
+        const updatedIds = selectedIds.filter(selectedId => selectedId !== id);
+        setSelectedIds(updatedIds);
       }
     return (
         <MyBookingsContext.Provider value={{bookingLawyerData,addBooking ,handleRemove}}>
