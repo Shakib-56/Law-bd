@@ -21,7 +21,7 @@ export const router = createBrowserRouter([
         {
           index:true,
           path:"/my-bookings",
-          Component:MyBooking
+          Component:MyBooking,
         },
         {
           index:true,

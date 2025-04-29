@@ -1,15 +1,15 @@
 import { TbSquareRoundedLetterR } from "react-icons/tb";
 import { useLoaderData } from "react-router";
 import AppointmentCard from "../AppointmentCard/AppoinmentCard";
-import { useState } from "react";
 
 const LawyerDetails=()=>{
    
     const lawyerData=useLoaderData();
-    const {name,image,experience,license_number,availability,speciality,fee}=lawyerData;
+    console.log(lawyerData);
+    const {id,name,image,experience,license_number,availability,speciality,fee}=lawyerData;
     return <>
     <div className="max-w-7xl mx-auto px-20 ">
-        <div clas sName="max-w-full text-center space-y-2 mx-auto p-10 py-8 my-4 bg-gray-200 rounded-3xl">
+        <div className="max-w-full text-center space-y-2 mx-auto p-10 py-8 my-4 bg-gray-200 rounded-3xl">
             <h1 className="text-2xl font-bold ">Lawyer’s Profile Details</h1>
             <h2>Specialized in Bangladesh's key legal areas from RMG compliance to cyber laws, our bilingual (Bangla/English) lawyers combine local expertise with strategic counsel. With proven courtroom success and transparent BDT fees, they deliver tailored solutions for your unique needs. Excellence and clarity define every representation.</h2>
         </div>
@@ -47,7 +47,7 @@ const LawyerDetails=()=>{
             
                     </div>
         </div>
-        <AppointmentCard  availability={availability}></AppointmentCard>
+        <AppointmentCard id={id} lawyerData={lawyerData}   availability={availability}></AppointmentCard>
     </div>
     
     </>
