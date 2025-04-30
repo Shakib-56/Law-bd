@@ -2,7 +2,7 @@ import React, { useContext, useEffect } from 'react';
 import { useLocation } from 'react-router';
 import MyBookingsContext from '../../../Context/MyBookingContext';
 import BookingCard from '../../BookingCard/BookingCard';
-import Lawyer from '../../Lawyers/Lawyer';
+import CustomizeBarChart from '../../BarChart/CustomizeBarChart';
 
 const MyBooking = () => {
 const {bookingLawyerData,addBooking,appointmentsCancelNotify}=useContext(MyBookingsContext)
@@ -18,6 +18,9 @@ const {bookingLawyerData,addBooking,appointmentsCancelNotify}=useContext(MyBooki
   },[lawyerData]);
     return (
         <div className='px-20 mx-auto'>
+            <div className='flex justify-center tems-center'>
+                <CustomizeBarChart bookingLawyerData={bookingLawyerData}></CustomizeBarChart>
+            </div>
             <div className='text-center max-w-7xl py-10 space-x-2'>
                 <h2 className='text-3xl font-bold'>My Today Appointments</h2>
                 <p className='text-gray-700'>Our platform connects you with verified, experienced Lawyers across various specialties — all at your convenience.</p>
