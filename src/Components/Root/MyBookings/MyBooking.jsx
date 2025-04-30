@@ -5,7 +5,7 @@ import BookingCard from '../../BookingCard/BookingCard';
 import Lawyer from '../../Lawyers/Lawyer';
 
 const MyBooking = () => {
-const {bookingLawyerData,addBooking}=useContext(MyBookingsContext)
+const {bookingLawyerData,addBooking,appointmentsCancelNotify}=useContext(MyBookingsContext)
 
     const location=useLocation();
     const {lawyerData}=location.state || {};
@@ -13,13 +13,30 @@ const {bookingLawyerData,addBooking}=useContext(MyBookingsContext)
        
     if (lawyerData) {
       addBooking(lawyerData);
+
     }
   },[lawyerData]);
-  console.log(bookingLawyerData)
     return (
         <div className='px-20 mx-auto'>
-            {bookingLawyerData.map((lawyer,index)=><BookingCard key={index} lawyer={lawyer}></BookingCard>
-)}
+            <div className='text-center max-w-7xl py-10 space-x-2'>
+                <h2 className='text-3xl font-bold'>My Today Appointments</h2>
+                <p className='text-gray-700'>Our platform connects you with verified, experienced Lawyers across various specialties — all at your convenience.</p>
+            </div>
+            <div>
+                {bookingLawyerData.length>0? (<div>
+                    {bookingLawyerData.map((lawyer,index)=><BookingCard key={index} lawyer={lawyer} appointmentsCancelNotify={appointmentsCancelNotify}></BookingCard>)}
+                </div>):(<div className='max-w-7xl px-20 mx-auto text-center'>
+                    <div>
+                    <span className="loading loading-bars loading-xs"></span>
+                    <span className="loading loading-bars loading-sm"></span>
+                    <span className="loading loading-bars loading-md"></span>
+                    <span className="loading loading-bars loading-lg"></span>
+                    <span className="loading loading-bars loading-xl"></span> 
+                    </div>
+
+                </div>)}
+            </div>
+            
         </div>
     );
 };

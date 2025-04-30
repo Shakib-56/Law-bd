@@ -35,7 +35,7 @@ const LawyerDetails=()=>{
                                 <div className="flex items-center space-x-2">
                                 <strong>Availability</strong> 
                                     {
-                                        availability.map(avilableDay=><p className="text-amber-600 border-1 border-amber-500 px-4 bg-amber-50 py-1 rounded-2xl">{avilableDay}</p>)
+                                        availability.map((avilableDay,index)=><p className="text-amber-600 border-1 border-amber-500 px-4 bg-amber-50 py-1 rounded-2xl">{avilableDay}</p>)
                                     }
                                 </div>
                                 <div>
@@ -48,6 +48,7 @@ const LawyerDetails=()=>{
                     </div>
         </div>
         <AppointmentCard id={id} lawyerData={lawyerData}   availability={availability}></AppointmentCard>
+        
     </div>
     
     </>

@@ -1,17 +1,32 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { BsExclamationSquare } from "react-icons/bs";
 import { Link } from "react-router"
+import MyBookingContextProvider from "../../Context/MyBookingContextProvider";
+import { ToastContainer } from "react-toastify";
+import MyBookingsContext from "../../Context/MyBookingContext";
 
 const AppointmentCard=({availability ,lawyerData})=>{
+    const {appointmentAddedNotify,alreadyAddedNotify}=useContext(MyBookingsContext)
     console.log(lawyerData)
     const [Avilable,setAvilable]=useState(false)
     const today= new Date();
 
-    let localeDate = today.toDateString();
-    const newDate=localeDate.slice(0,3) +"day";
+    let localeDate = today.toLocaleDateString("en-US", { timeZone: "Asia/Dhaka" });
+    const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const dateObj = new Date(localeDate);
+    const weekday = weekdays[dateObj.getDay()];
+
+    const handleNotify=()=>{
+        if(lawyerData.length>0){
+            alreadyAddedNotify() 
+
+        }else{
+            appointmentAddedNotify()
+
+        }
+    }
 
     useEffect(() => {
-       
         if(availability.length>0){
             setAvilable(true);
         }else{
@@ -19,9 +34,7 @@ const AppointmentCard=({availability ,lawyerData})=>{
         }
       }, [availability]);
 
-    const handleBookings=(id)=>{
-
-    }
+   
 
     
     return (<div>
@@ -32,12 +45,13 @@ const AppointmentCard=({availability ,lawyerData})=>{
                 <div className="flex justify-between border-b-1 border-gray-300 p-2">
                     <p className="text-xl font-medium">Availability</p>
                     {/* <p>{Avilable? <><div className="bg-green-100 rounded-3xl px-10 py-2 border-1 border-green-400 text-green-400">Lawyer  Available Today</div></>:<><div>Lawyer is not Avilable</div></>}</p> */}
-                    {Avilable?<><p>Lawyer  Available Today</p></> :<><p>Not avilable</p></>}
+                    {Avilable?<><p className="px-20 bg-green-100 rounded-2xl text-green-700">Lawyer  Available Today</p></> :<><p>Not avilable</p></>}
                 </div>
                 <p className="text-amber-400 bg-amber-100 p-2 rounded-2xl text-center flex items-center gap-2  my-4"><BsExclamationSquare />
                 Due to high patient volume, we are currently accepting appointments for today only. We appreciate your understanding and cooperation.</p>
                 <div className="text-center">
-                    <button onClick={handleBookings} className="px-80  py-2 bg-green-700 text-white rounded-3xl"><Link to={"/my-bookings"} state={{lawyerData}}>Book Appointment Now</Link></button>
+                    <button onClick={()=>{
+                        handleNotify()}} className="px-80  py-2 bg-green-700 text-white rounded-3xl"><Link to={"/my-bookings"} state={{lawyerData}}>Book Appointment Now</Link></button>
                 </div>
             </div>
     </div>)

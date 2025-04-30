@@ -19,15 +19,13 @@ const Lawyers = ({Lawyers,handleBookings}) => {
             <div className='max-w-7xl mx-auto px-20  grid grid-cols-2 gap-6'>
             {
                 clicked?(Lawyers.map((lawyer,index)=><Lawyer handleBookings={handleBookings} lawyer={lawyer} key={index}></Lawyer>)):
-            (topSixLawyers.map((lawyer,index)=><Lawyer handleBookings={handleBookings} lawyer={lawyer} key={index}></Lawyer>))
-            }
-            </div>
-            <div className='max-w-7xl mx-auto text-center px-20 my-4'>
-                <button onClick={handleToggle} className='bg-green-700 rounded-3xl  px-8 py-4 text-white'><Link>Show All Lawyer</Link></button>
-            </div>
-           
+            (topSixLawyers.map((lawyer,index)=><Lawyer handleBookings={handleBookings} lawyer={lawyer} key={index}></Lawyer>))}
+            
         </div>
-    );
-};
+        <div className='max-w-7xl mx-auto text-center py-5 px-20 my-4'>
+                <button onClick={handleToggle} className='bg-green-700 rounded-3xl  px-10 py-2 text-white'><Link>Show All Lawyer</Link></button>
+            </div>
+        </div>
+        )};
 
 export default Lawyers;

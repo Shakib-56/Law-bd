@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { TbSquareRoundedLetterR } from "react-icons/tb";
 
 
-const Lawyer = ({lawyer,handleBookings}) => {
+const Lawyer = ({lawyer}) => {
     const {id,name,image,experience,speciality,license_number}=lawyer;
     return (
         <div className='flex justify-between border-2 border-green-500 shadow-sm p-3 rounded-lg items-center gap-4 '>
@@ -20,7 +20,7 @@ const Lawyer = ({lawyer,handleBookings}) => {
                     <p>{speciality}</p>
                     <p className='flex items-center'><TbSquareRoundedLetterR size={16}></TbSquareRoundedLetterR>License No: BD{license_number}</p>
                 </div>
-                <button className='bg-gray-100 px-25 text-center hover:bg-green-700 hover:text-white rounded-3xl py-2 text-lg font-semibold'>
+                <button  className='bg-gray-100 px-25 text-center hover:bg-green-700 hover:text-white rounded-3xl py-2 text-lg font-semibold'>
                     <Link to={`/lawyer/${id}`}>View Details</Link>
                 </button>
             </div>
