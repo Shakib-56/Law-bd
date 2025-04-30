@@ -6,6 +6,7 @@ import Blogs from "../Components/Root/Blogs/Blogs";
 import Error from "../Components/Error/Error";
 import BlogDetails from "../Components/BlogDetails/BlogDetails";
 import LawyerDetails from "../Components/LawyerDetails/LawyerDetails";
+import BlogSingleDetails from "../Components/BlogDetails/BlogSingleDetails";
 
 export const router = createBrowserRouter([
     {
@@ -51,9 +52,18 @@ export const router = createBrowserRouter([
                 return lawyer;
               }),
           Component: LawyerDetails,
+        },
+        {
+          path:"blog/:blogId",
+          loader:({params})=>fetch("/blogs.json").
+          then(res=>res.json())
+          .then(blogs=>{
+            const blog=blogs.find(bl=>bl.id==parseInt(params.blogId));
+            if(!blog) throw new Error("blog not found");
+            return blog;
+          }),
+          Component:BlogSingleDetails,
         }
-
-        
       ]
     },
   ]);

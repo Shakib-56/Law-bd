@@ -7,14 +7,10 @@ import { FaInstagram } from "react-icons/fa";
 import { TiSocialTwitter } from "react-icons/ti";
 import { SlSocialLinkedin } from "react-icons/sl";
 
-
-
-
-
 const Footer = () => {
     return (
         <div>
-            <footer className="footer footer-horizontal footer-center bg-black text-base-content rounded p-10">
+            <footer className="footer footer-horizontal footer-center stciky bottom-0 left-0 max-w-screen max-h-2xl bg-black text-base-content rounded p-10">
               <div className='flex'>
               <div>
                 <img src={footerLogo} alt="" />

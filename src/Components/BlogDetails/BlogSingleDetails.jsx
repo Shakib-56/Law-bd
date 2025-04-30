@@ -1,27 +1,30 @@
 import React from 'react';
 import BlogDetails from './BlogDetails';
+import { useLoaderData } from 'react-router';
 
-const BlogSingleDetails = ({BlogSingleDetails}) => {
-
-    const {image,question,answer}=BlogSingleDetails;
-    const description=answer.join(" ");
-    console.log(description)
-    
+const BlogSingleDetails = () => {
+    const blog=useLoaderData();
+    console.log(blog);
+    const answers=blog.answer;
+    console.log(answers);
+    const {question,image,id}=blog;
     return (
         <div>
-            <div className=' max-w-7xl mx-auto flex flex-col gap-2 p-10 bg-white shadow-sm'>
-            <div className='max-w-7xl px-20 mx-auto'><img className='min-w-full max-h-80 mx-auto' src={image} alt="" /></div>
-            <div>
-                <div className='max-w-4xl px-20 mx-auto'>
-                    <h4 className='max-w-full px-20'>
-                   
-                    {description.slice(0,350)}
-                    </h4>
-                </div>
+<div className='max-w-7xl  flex flex-col items-center mx-auto px-20 py-10'>
+            <div className='max-w-2xl border-1 border-blue-600 p-4 rounded-3xl max-h-xl'>
+                <img className='max-w-full rounded-2xl max-h-full' src={image} alt="" />
             </div>
-            
+            <div className='blog-content p-4'>
+                <h2 className='text-2xl font-bold'><span>{id}: </span>{question}</h2>
+            </div>
+            <div className='bg-gray-100 p-6 border-2 border-blue-600 rounded-lg max-w-7xl max-auto'>
+                <ul className='flex flex-col space-y-1'>
+                    {answers.map(answer=><li className='text-xl font-semibold'>{answer}</li>)}
+                </ul>
+            </div>
         </div>
         </div>
+        
         
     );
 };
