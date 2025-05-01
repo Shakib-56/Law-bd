@@ -1,5 +1,5 @@
 import React, { useContext, useEffect } from 'react';
-import { useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import MyBookingsContext from '../../../Context/MyBookingContext';
 import BookingCard from '../../BookingCard/BookingCard';
 import CustomizeBarChart from '../../BarChart/CustomizeBarChart';
@@ -35,6 +35,10 @@ const {bookingLawyerData,addBooking,appointmentsCancelNotify}=useContext(MyBooki
                     <span className="loading loading-bars loading-md"></span>
                     <span className="loading loading-bars loading-lg"></span>
                     <span className="loading loading-bars loading-xl"></span> 
+                    </div>
+                    <div className='max-w-7xl bg-gray-200 px-20 py-10 space-y-5 my-6 rounded-2xl '>
+                        <h2 className='text-2xl font-bold'>No Booking Found .Please make a booking!</h2>
+                        <button className='px-20 py-3 text-lg text-white rounded-lg bg-green-700'><Link to={"/"}>Go Back Home</Link></button>
                     </div>
 
                 </div>)}
