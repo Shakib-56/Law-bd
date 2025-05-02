@@ -16,10 +16,17 @@ const Lawyers = ({Lawyers,handleBookings}) => {
                 <h1 className='text-3xl font-bold my-4'>Our Best Lawyers</h1>
                 <p>Our platform connects you with verified, experienced Lawyers across various specialties — all at your convenience. Whether it's a routine checkup or urgent consultation, book appointments in minutes and receive quality care you can trust.</p>
             </div>
-            <div className='max-w-7xl mx-auto px-20  grid grid-cols-2 gap-6'>
-            {
-                clicked?(Lawyers.map((lawyer,index)=><Lawyer handleBookings={handleBookings} lawyer={lawyer} key={index}></Lawyer>)):
-            (topSixLawyers.map((lawyer,index)=><Lawyer handleBookings={handleBookings} lawyer={lawyer} key={index}></Lawyer>))}
+            <div>
+            {Lawyers.length===0?(<div>
+                    <span className="loading loading-bars loading-xs"></span>
+                    <span className="loading loading-bars loading-sm"></span>
+                    <span className="loading loading-bars loading-md"></span>
+                    <span className="loading loading-bars loading-lg"></span>
+                    <span className="loading loading-bars loading-xl"></span> 
+                    </div>):(<div className='max-w-7xl mx-auto px-20  grid grid-cols-2 gap-6'>
+                {
+                clicked?(Lawyer.map((lawyer,index)=><Lawyer handleBookings={handleBookings} lawyer={lawyer} key={index}></Lawyer>)):
+                (topSixLawyers.map((lawyer,index)=><Lawyer handleBookings={handleBookings} lawyer={lawyer} key={index}></Lawyer>))} </div>)}
             
         </div>
         <div className='max-w-7xl mx-auto text-center py-5 px-20 my-4'>

@@ -4,7 +4,7 @@ import { NavLink } from 'react-router';
 
 const Navbar = () => {
     return (
-        <div className='max-w-screen border-b-1 border-gray-100 px-20'>
+        <div className='sm:max-w-4xl md:max-w-screen border-b-1 border-gray-100 md:px-20'>
 <div className="navbar">
   <div className="navbar-start">
     <div>

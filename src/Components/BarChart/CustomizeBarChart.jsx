@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid } from 'recharts';
+import { BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 
 
 // const data = [
@@ -65,12 +65,28 @@ const TriangleBar = (props) => {
 };
 
   const bookingData=bookingLawyerData;
+  console.log(bookingData);
   const data=bookingData.map(singleData=>{
-    return {name:singleData.name,fee:parseInt(singleData.fee)|| 0};
+    const cleanedFee = singleData.fee.replace(/,/g, '');
+    return {name:singleData.name,fee:parseInt(cleanedFee)|| 0};
   })
 
+  const CustomTooltip = ({ active, payload, label }) => {
+    if (active && payload && payload.length) {
+      return (
+        <div className="bg-white border-1 border-green-300 px-4 py-2 rounded shadow">
+          <p className="font-semibold">{label}</p>
+          <p>{`Fee: ${Number(payload[0].value).toLocaleString()}`}Tk</p>
+        </div>
+      );
+    }
+  
+    return null;
+  };
+  console.log(data);
   return (
-    <BarChart
+    <div className='bg-white border-2 p-6 my-10 rounded-2xl border-gray-100'>
+      <BarChart
       width={900}
       height={300}
       data={data}
@@ -81,15 +97,18 @@ const TriangleBar = (props) => {
         bottom: 5,
       }}
     >
-      <CartesianGrid strokeDasharray="3 3" />
+      <CartesianGrid strokeDasharray="5 5" />
       <XAxis dataKey="name" />
-      <YAxis domain={[0,'dataMax + 10']} />
+      <YAxis domain={[0,"dataMax + 10"]} allowDecimals={true}  />
+      <Tooltip  content={<CustomTooltip />} ></Tooltip>
       <Bar dataKey="fee" fill="#8884d8" shape={<TriangleBar />} label={{ position: 'top' }}>
         {data.map((entry, index) => (
-          <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
+          <Cell key={`cell-${index}`} fill={colors[index % 20]} />
         ))}
       </Bar>
     </BarChart>
+    </div>
+    
   );
 }
 

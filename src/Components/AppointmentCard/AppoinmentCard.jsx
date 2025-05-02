@@ -1,13 +1,13 @@
 import { useContext, useEffect, useState } from "react";
 import { BsExclamationSquare } from "react-icons/bs";
-import { Link } from "react-router"
+import { Link,  Navigate,  useNavigate } from "react-router"
 import MyBookingContextProvider from "../../Context/MyBookingContextProvider";
 import { ToastContainer } from "react-toastify";
 import MyBookingsContext from "../../Context/MyBookingContext";
 
 const AppointmentCard=({availability ,lawyerData})=>{
-    const {appointmentAddedNotify,alreadyAddedNotify}=useContext(MyBookingsContext)
     console.log(lawyerData)
+    const {appointmentAddedNotify}=useContext(MyBookingsContext)
     const [Avilable,setAvilable]=useState(false)
     const today= new Date();
 
@@ -16,15 +16,18 @@ const AppointmentCard=({availability ,lawyerData})=>{
     const dateObj = new Date(localeDate);
     const weekday = weekdays[dateObj.getDay()];
 
-    const handleNotify=()=>{
-        if(lawyerData.length>0){
-            alreadyAddedNotify() 
+    const {addBooking}=useContext(MyBookingsContext)
+    const navigate = useNavigate();
 
-        }else{
-            appointmentAddedNotify()
+    // No page reload, just SPA routing
+    
+   
+  const handleBooking = () => {
+   
+    navigate("/my-bookings",{ state: { lawyerData } });
 
-        }
-    }
+  };
+ 
 
     useEffect(() => {
         if(availability.length>0){
@@ -51,7 +54,9 @@ const AppointmentCard=({availability ,lawyerData})=>{
                 Due to high patient volume, we are currently accepting appointments for today only. We appreciate your understanding and cooperation.</p>
                 <div className="text-center">
                     <button onClick={()=>{
-                        handleNotify()}} className="px-80  py-2 bg-green-700 text-white rounded-3xl"><Link to={"/my-bookings"} state={{lawyerData}}>Book Appointment Now</Link></button>
+                        handleBooking()
+                        appointmentAddedNotify()
+                        }} className="px-80  py-2 bg-green-700 cursor-pointer text-white rounded-3xl">Book Appointment Now</button>
                 </div>
             </div>
     </div>)

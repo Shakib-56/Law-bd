@@ -12,15 +12,7 @@ const Home = () => {
     return (
         <div className='font-mulish' >
             <Banner></Banner>
-            <div>
-            {lawyers.length>0?(<Lawyers Lawyers={lawyers}></Lawyers>):(<div className='text-center mx-auto'>
-                <span className="loading loading-bars loading-xs"></span>
-                <span className="loading loading-bars loading-sm"></span>
-                <span className="loading loading-bars loading-md"></span>
-                <span className="loading loading-bars loading-lg"></span>
-                <span className="loading loading-bars loading-xl"></span>
-            </div>)}
-            </div>
+           <Lawyers Lawyers={lawyers}></Lawyers>
             <CountUpAnimation></CountUpAnimation>
         </div>
     );
