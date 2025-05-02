@@ -21,7 +21,7 @@ const {bookingLawyerData,addBooking,appointmentsCancelNotify}=useContext(MyBooki
             <div className='flex justify-center tems-center'>
                 <CustomizeBarChart bookingLawyerData={bookingLawyerData}></CustomizeBarChart>
             </div>
-            <div className='text-center max-w-7xl py-10 space-x-2'>
+            <div className='text-center mx-auto px-20 max-w-7xl py-10 space-x-2'>
                 <h2 className='text-3xl font-bold'>My Today Appointments</h2>
                 <p className='text-gray-700'>Our platform connects you with verified, experienced Lawyers across various specialties — all at your convenience.</p>
             </div>
