@@ -10,7 +10,7 @@ const Home = () => {
     return (
         <div className='font-mulish' >
             <Banner></Banner>
-           <Lawyers Lawyers={lawyers}></Lawyers>
+            <Lawyers Lawyers={lawyers}></Lawyers>
             <CountUpAnimation></CountUpAnimation>
         </div>
     );
