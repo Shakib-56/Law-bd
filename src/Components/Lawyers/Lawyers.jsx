@@ -25,7 +25,7 @@ const Lawyers = ({Lawyers,handleBookings}) => {
                     <span className="loading loading-bars loading-xl"></span> 
                     </div>):(<div className='max-w-7xl mx-auto px-20  grid grid-cols-2 gap-6'>
                 {
-                clicked?(Lawyer.map((lawyer,index)=><Lawyer handleBookings={handleBookings} lawyer={lawyer} key={index}></Lawyer>)):
+                clicked?(Lawyers.map((lawyer,index)=><Lawyer handleBookings={handleBookings} lawyer={lawyer} key={index}></Lawyer>)):
                 (topSixLawyers.map((lawyer,index)=><Lawyer handleBookings={handleBookings} lawyer={lawyer} key={index}></Lawyer>))} </div>)}
             
         </div>
