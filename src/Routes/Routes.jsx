@@ -7,39 +7,63 @@ import Error from "../Components/Error/Error";
 import BlogDetails from "../Components/BlogDetails/BlogDetails";
 import LawyerDetails from "../Components/LawyerDetails/LawyerDetails";
 import BlogSingleDetails from "../Components/BlogDetails/BlogSingleDetails";
+import { Suspense } from "react";
+import Loader from "../Components/Loader/Loader";
 
+const loadLawyers = async () => {
+  const response = await fetch('/lawyers.json');
+  if (!response.ok) throw new Error('Failed to load lawyers');
+  return response.json();
+};
 export const router = createBrowserRouter([
     {
       path: "/",
       Component:Root,
+      errorElement: <Error />,
       children:[
         {
           index:true,
-          path:"/",
-          loader:()=>fetch('/lawyers.json'),
-          Component:Home
+          loader: async () => {
+            const lawyers = await loadLawyers();
+            return { lawyers };
+          },
+          element:<Suspense fallback={<div className="max-w-7xl text-center mx-auto">
+            <Loader></Loader>
+          </div>}>
+            <Home ></Home>
+          </Suspense>
         },
         {
-          index:true,
-          path:"/my-bookings",
-          Component:MyBooking,
+          path:"home",
+          loader: async () => {
+            const lawyers = await loadLawyers();
+            return { lawyers };
+          },
+          element:<Suspense fallback={<div className="max-w-7xl text-center mx-auto">
+            <Loader></Loader>
+          </div>}>
+            <Home></Home>
+          </Suspense>
+
         },
         {
-          index:true,
-          path:"/blogs",
+          path:"my-bookings",
+          element:<MyBooking></MyBooking>
+        },
+        {
+          path:"blogs",
           loader:()=>fetch('/blogs.json'),
-          Component:Blogs
+          element:<Blogs></Blogs>
         },
   
         {
           path:"*",
-          Component:Error,
+          element:<Error></Error>,
         },
         {
-          index:true,
           path:"/blog-details",
           loader:()=>fetch('/blogs.json'),
-          Component:BlogDetails,
+          element:<BlogDetails></BlogDetails>
         },
         {
           path: 'lawyer/:lawyerId',
@@ -51,7 +75,7 @@ export const router = createBrowserRouter([
                 if (!lawyer) throw new Error("Lawyer not found");
                 return lawyer;
               }),
-          Component: LawyerDetails,
+          element:<LawyerDetails></LawyerDetails>,
         },
         {
           path:"blog/:blogId",
@@ -62,8 +86,12 @@ export const router = createBrowserRouter([
             if(!blog) throw new Error("blog not found");
             return blog;
           }),
-          Component:BlogSingleDetails,
+          element:<BlogSingleDetails></BlogSingleDetails>
         }
       ]
+    },
+    {
+      path:"*",
+      Component:Error,
     },
   ]);

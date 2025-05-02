@@ -1,13 +1,11 @@
 import Banner from '../../Banner/Banner';
-import { useLoaderData } from 'react-router';
 import Lawyers from '../../Lawyers/Lawyers';
 import { ToastContainer } from 'react-toastify';
 import CountUpAnimation from '../../CountUpAnimationCard/CountUpAnimation';
+import { useLoaderData } from 'react-router';
 
 const Home = () => {
-    const lawyers=useLoaderData();
-
-   
+    const {lawyers }=useLoaderData();
 
     return (
         <div className='font-mulish' >

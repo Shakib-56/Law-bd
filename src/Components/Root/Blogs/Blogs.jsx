@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLoaderData } from 'react-router';
 import Blog from './Blog';
+import Loader from '../../Loader/Loader';
 
 const Blogs = () => {
     const blogsData=useLoaderData();
@@ -15,11 +16,7 @@ const Blogs = () => {
                     }
                 
                 </>):(<div className='text-center '>
-                <span className="loading loading-bars loading-xs"></span>
-                <span className="loading loading-bars loading-sm"></span>
-                <span className="loading loading-bars loading-md"></span>
-                <span className="loading loading-bars loading-lg"></span>
-                <span className="loading loading-bars loading-xl"></span>
+                    <Loader></Loader>
                 </div>)}
             
             
