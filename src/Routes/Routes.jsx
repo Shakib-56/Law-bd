@@ -9,6 +9,7 @@ import LawyerDetails from "../Components/LawyerDetails/LawyerDetails";
 import BlogSingleDetails from "../Components/BlogDetails/BlogSingleDetails";
 import { Suspense } from "react";
 import Loader from "../Components/Loader/Loader";
+import RouteError from "../Components/Error/RouteError";
 
 const loadLawyers = async () => {
   const response = await fetch('/lawyers.json');
@@ -19,7 +20,7 @@ export const router = createBrowserRouter([
     {
       path: "/",
       Component:Root,
-      errorElement: <Error />,
+      errorElement: <RouteError />,
       children:[
         {
           index:true,
@@ -76,6 +77,7 @@ export const router = createBrowserRouter([
                 return lawyer;
               }),
           element:<LawyerDetails></LawyerDetails>,
+          errorElement: <RouteError />
         },
         {
           path:"blog/:blogId",
@@ -86,7 +88,8 @@ export const router = createBrowserRouter([
             if(!blog) throw new Error("blog not found");
             return blog;
           }),
-          element:<BlogSingleDetails></BlogSingleDetails>
+          element:<BlogSingleDetails></BlogSingleDetails>,
+          errorElement:<RouteError></RouteError>
         }
       ]
     },
