@@ -1,10 +1,12 @@
 import React from 'react';
 import errorImage from "../../assets/404-image.jpg"
 import { NavLink } from 'react-router';
+import Navbar from '../Root/Navbar/Navbar';
 
-const Error = () => {
+const PageError = () => {
     return (
-        <div className='bg-gray-200 max-w-screen min-h-screen mx-auto  flex flex-col  justify-center items-center text-center'>
+      <div>
+          <div className='bg-gray-200 max-w-screen min-h-screen mx-auto  flex flex-col  justify-center items-center text-center'>
           <div className=' shadow-sm rounded-4xl my-4'>
             <img className='max-w-2xl bg-white rounded-4xl  max-h-4xl' src={errorImage} alt="" />
           </div>
@@ -18,7 +20,9 @@ const Error = () => {
           
 
         </div>
+      </div>
+        
     );
 };
 
-export default Error;
+export default PageError;

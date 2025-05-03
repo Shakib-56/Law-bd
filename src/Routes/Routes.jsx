@@ -3,13 +3,14 @@ import Root from "../Components/Root/Root";
 import Home from "../Components/Root/Home/Home";
 import MyBooking from "../Components/Root/MyBookings/MyBooking";
 import Blogs from "../Components/Root/Blogs/Blogs";
-import Error from "../Components/Error/Error";
 import BlogDetails from "../Components/BlogDetails/BlogDetails";
 import LawyerDetails from "../Components/LawyerDetails/LawyerDetails";
 import BlogSingleDetails from "../Components/BlogDetails/BlogSingleDetails";
 import { Suspense } from "react";
 import Loader from "../Components/Loader/Loader";
+import PageError from "../Components/Error/PageError";
 import RouteError from "../Components/Error/RouteError";
+import ErrorLayout from "../Components/ErrorLayout/ErrorLayout";
 
 const loadLawyers = async () => {
   const response = await fetch('/lawyers.json');
@@ -20,7 +21,6 @@ export const router = createBrowserRouter([
     {
       path: "/",
       Component:Root,
-      errorElement: <RouteError />,
       children:[
         {
           index:true,
@@ -59,7 +59,7 @@ export const router = createBrowserRouter([
   
         {
           path:"*",
-          element:<Error></Error>,
+          element:<ErrorLayout><PageError /></ErrorLayout>,
         },
         {
           path:"/blog-details",
@@ -77,7 +77,7 @@ export const router = createBrowserRouter([
                 return lawyer;
               }),
           element:<LawyerDetails></LawyerDetails>,
-          errorElement: <RouteError />
+          errorElement:<ErrorLayout><RouteError /></ErrorLayout>, 
         },
         {
           path:"blog/:blogId",
@@ -90,11 +90,16 @@ export const router = createBrowserRouter([
           }),
           element:<BlogSingleDetails></BlogSingleDetails>,
           errorElement:<RouteError></RouteError>
-        }
+
+        },
+        {
+          path: "404",
+          element: <ErrorLayout><PageError /></ErrorLayout>
+        },
       ]
     },
     {
       path:"*",
-      Component:Error,
+      element:<PageError></PageError>
     },
   ]);
