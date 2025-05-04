@@ -14,7 +14,7 @@ const MyBookingContextProvider = ({children}) => {
     });
     const alreadyAddedNotify=()=>toast.error("your appointment already schedule");
     const appointmentAddedNotify=()=>toast.success("your appointment is added");
-    const appointmentsCancelNotify=()=>toast.error("your appointment is canceled")
+    const appointmentsCancelNotify=()=>toast.error("your appointment is canceled");
     const addBooking = (lawyer) => {
       const toastId = `booking-${lawyer.id}`;
         if(!selectedIds.includes(lawyer.id)){

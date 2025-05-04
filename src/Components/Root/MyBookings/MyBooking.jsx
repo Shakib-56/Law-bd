@@ -15,7 +15,7 @@ const {bookingLawyerData,addBooking,appointmentsCancelNotify}=useContext(MyBooki
       addBooking(lawyerData);
 
     }
-  },[lawyerData]);
+  },[]);
     return (
         <div className='px-20 mx-auto'>
             <div className='flex justify-center tems-center'>
