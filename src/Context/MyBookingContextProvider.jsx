@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import MyBookingsContext from './MyBookingContext';
 import { toast } from 'react-toastify';
 
+
 const MyBookingContextProvider = ({children}) => {
-  const [isInitialLoad, setIsInitialLoad] = useState(true);
     const [bookingLawyerData, setBookingLawyerData] = useState(()=>{
       const stored=localStorage.getItem("bookingLawyerData");
       return stored ? JSON.parse(stored):[];
@@ -16,17 +16,20 @@ const MyBookingContextProvider = ({children}) => {
     const appointmentAddedNotify=()=>toast.success("your appointment is added");
     const appointmentsCancelNotify=()=>toast.error("your appointment is canceled")
     const addBooking = (lawyer) => {
+      const toastId = `booking-${lawyer.id}`;
         if(!selectedIds.includes(lawyer.id)){
           const updatedData=[...bookingLawyerData,lawyer];
           const updatedIds=[...selectedIds,lawyer.id]
             setBookingLawyerData(updatedData);
               setSelectedIds(updatedIds);
+              toast.success("your appointment is added",{toastId});
 
           localStorage.setItem('bookingLawyerData', JSON.stringify(updatedData));
           localStorage.setItem('selectedIds', JSON.stringify(updatedIds));
 
       }else{
-        alreadyAddedNotify();
+        toast.dismiss(toastId); 
+        alreadyAddedNotify()
 
       }
     }
@@ -43,6 +46,7 @@ const MyBookingContextProvider = ({children}) => {
       }
       
     return (
+
         <MyBookingsContext.Provider value={
         {bookingLawyerData,
         appointmentAddedNotify,
