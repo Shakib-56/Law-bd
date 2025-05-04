@@ -1,4 +1,4 @@
-import {  useEffect, useState } from "react";
+import {  useContext, useEffect, useState } from "react";
 import { BsExclamationSquare } from "react-icons/bs";
 import { Link,  Navigate,  useNavigate } from "react-router"
 import MyBookingContextProvider from "../../Context/MyBookingContextProvider";
@@ -8,11 +8,13 @@ import MyBookingsContext from "../../Context/MyBookingContext";
 const AppointmentCard=({availability ,lawyerData})=>{
     const [Avilable,setAvilable]=useState(false)
     const today= new Date();
+    const {addBooking}=useContext(MyBookingsContext);
 
     let localeDate = today.toLocaleDateString("en-US", { timeZone: "Asia/Dhaka" });
     const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const dateObj = new Date(localeDate);
     const weekday = weekdays[dateObj.getDay()];
+    console.log(weekday);
 
     const navigate = useNavigate();
 
@@ -20,25 +22,21 @@ const AppointmentCard=({availability ,lawyerData})=>{
     
    
   const handleBooking = () => {
-   
+    addBooking(lawyerData)
     navigate("/my-bookings",{ state: { lawyerData } });
 
   };
  
 
-    useEffect(() => {
-        if(availability.length>0){
-            availability.map(day=>{
-                if(day===weekday){
-                    return setAvilable(true)
-                }else{
-                    setAvilable(false)
-                }
-            })
-        }else{
-            setAvilable(false)
-        }
-      }, [availability]);
+  useEffect(() => {
+    if (availability.length !== 0) {
+        const isAvailable = availability.some(day => day === weekday);
+        setAvilable(isAvailable);
+    } else {
+        setAvilable(false);
+    }
+}, [availability, weekday]);
+
 
    
 

@@ -9,13 +9,13 @@ const {bookingLawyerData,addBooking,appointmentsCancelNotify}=useContext(MyBooki
 
     const location=useLocation();
     const {lawyerData}=location.state || {};
-    useEffect(()=>{
+//     useEffect(()=>{
        
-    if (lawyerData) {
-      addBooking(lawyerData);
+//     if (lawyerData) {
+//       addBooking(lawyerData);
 
-    }
-  },[]);
+//     }
+//   },[]);
     return (
         <div className='px-20 mx-auto'>
             <div className='flex justify-center tems-center'>
@@ -27,7 +27,7 @@ const {bookingLawyerData,addBooking,appointmentsCancelNotify}=useContext(MyBooki
             </div>
             <div>
                 {bookingLawyerData.length>0? (<div>
-                    {bookingLawyerData.map((lawyer,index)=><BookingCard addBooking={addBooking} key={index} lawyer={lawyer} appointmentsCancelNotify={appointmentsCancelNotify}></BookingCard>)}
+                    {bookingLawyerData.map((lawyer,index)=><BookingCard  addBooking={addBooking} key={index} lawyer={lawyer} appointmentsCancelNotify={appointmentsCancelNotify}></BookingCard>)}
                 </div>):(<div className='max-w-7xl px-20 mx-auto text-center'>
                     <div>
                     <span className="loading loading-bars loading-xs"></span>
